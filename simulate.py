@@ -1,7 +1,7 @@
 import numpy as np
 import requests
 
-API_URL='http://localhost:8000/predict'
+API_URL='https://mlops-drift-engine.onrender.com/predict'
 
 def generate_random_customer():
     return{
