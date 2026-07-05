@@ -11,7 +11,7 @@ st.title("Drift Detection Dashboard")
 
 API_URL = "https://mlops-drift-engine.onrender.com"
 read_pred = pd.DataFrame(requests.get(f"{API_URL}/logs?limit=500").json())
-read_alerts = pd.DataFrame(requests.get(f"{API_URL}/alerts").json())
+read_alerts = pd.DataFrame(requests.get(f"{API_URL}/alerts?limit=500").json())
 
 col1, col2, col3 = st.columns(3)
 with col1:
