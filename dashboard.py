@@ -17,9 +17,15 @@ col1, col2, col3 = st.columns(3)
 with col1:
     st.metric("Total predictions", len(read_pred))
 with col2:
-    st.metric("High Severity Features", read_alerts[read_alerts['severity'] == 'high']['feature_name'].nunique())
+    if not read_alerts.empty:
+        st.metric("High Severity Features", read_alerts[read_alerts['severity'] == 'high']['feature_name'].nunique())
+    else:
+        st.metric("High Severity Features", 0)
 with col3:
-    st.metric("Latest Alert Severity", read_alerts.iloc[0]['severity'].upper())
+    if not read_alerts.empty:
+        st.metric("Latest Alert Severity", read_alerts.iloc[0]['severity'].upper())
+    else:
+        st.metric("Latest Alert Severity", "N/A")
 
 st.info("Note: Sending 50 predictions may take up to 15 seconds. Please wait.")
 if st.button("Send 50 Random Predictions"):
@@ -43,7 +49,10 @@ with left:
 
 with right:
     st.header("Drift Alerts")
-    st.dataframe(read_alerts[['feature_name','severity','ks_stat','timestamp']].head(20), use_container_width=True)
+    if not read_alerts.empty:
+        st.dataframe(read_alerts[['feature_name','severity','ks_stat','timestamp']].head(20), use_container_width=True)
+    else:
+        st.write("No alerts yet.")
 
 st.header("Distribution Comparison")
 features=json.load(open('model/training_stats.json'))
@@ -65,9 +74,11 @@ fig.update_layout(barmode='overlay')
 st.plotly_chart(fig)
 
 st.subheader(f"Drift Over Time: {selected}")
-feature_alerts = read_alerts[read_alerts['feature_name'] == selected]
-feature_alerts = feature_alerts.copy()
-feature_alerts['time'] = pd.to_datetime(feature_alerts['timestamp']).dt.strftime('%H:%M')
-st.line_chart(feature_alerts.set_index('time')['ks_stat'])
-
+if not read_alerts.empty:
+    feature_alerts = read_alerts[read_alerts['feature_name'] == selected]
+    feature_alerts = feature_alerts.copy()
+    feature_alerts['time'] = pd.to_datetime(feature_alerts['timestamp']).dt.strftime('%H:%M')
+    st.line_chart(feature_alerts.set_index('time')['ks_stat'])
+else:
+    st.write("No drift data yet.")
 
