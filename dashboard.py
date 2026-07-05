@@ -3,15 +3,15 @@ import pandas as pd
 import plotly.graph_objects as go
 import numpy as np
 import json
-from app.database import engine
 from simulate import generate_random_customer
 import requests
 from concurrent.futures import ThreadPoolExecutor
 
 st.title("Drift Detection Dashboard")
 
-read_pred=pd.read_sql("SELECT * FROM prediction_logs",engine)
-read_alerts=pd.read_sql("SELECT * FROM drift_alerts",engine)
+API_URL = "https://mlops-drift-engine.onrender.com"
+read_pred = pd.DataFrame(requests.get(f"{API_URL}/logs?limit=500").json())
+read_alerts = pd.DataFrame(requests.get(f"{API_URL}/alerts").json())
 
 col1, col2, col3 = st.columns(3)
 with col1:
