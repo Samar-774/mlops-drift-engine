@@ -153,6 +153,8 @@ streamlit run dashboard/dashboard.py
 ---
 
 ## Project Structure
+
+```text
 mlops-drift-engine/
 ├── app/
 │   ├── main.py           # FastAPI app and routes
@@ -172,6 +174,7 @@ mlops-drift-engine/
 ├── .env.example
 ├── requirements.txt
 └── README.md
+```
 
 ---
 
