@@ -6,12 +6,13 @@ from .models import DriftAlert
 from pydantic import BaseModel
 import joblib
 import numpy as np
-
+from fastapi import FastAPI, Depends
+from fastapi.routing import APIRoute
 
 Base.metadata.create_all(bind=engine)
 app=FastAPI()
 
-@app.get('/ping')
+@app.api_route('/ping', methods=['GET', 'HEAD'])
 def ping():
     return {"status": "ok"}
 
