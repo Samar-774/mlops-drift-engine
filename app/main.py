@@ -10,6 +10,11 @@ import numpy as np
 
 Base.metadata.create_all(bind=engine)
 app=FastAPI()
+
+@app.get('/ping')
+def ping():
+    return {"status": "ok"}
+
 model=joblib.load('model/model.pkl')
 
 class PredictionRequest(BaseModel):

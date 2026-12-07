@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from celery import Celery
 # from celery.schedules import crontab
 from scipy.stats import ks_2samp
@@ -5,13 +8,20 @@ import json, numpy as np
 from app.database import SessionLocal
 from app.models import PredictionLog
 from .alerting import AlertManager,classify_severity
-import os
+
 
 celery_app = Celery(
     'drift_monitor',
-    broker=os.environ.get('REDIS_URL','redis://localhost:6379/0'),
-    backend=os.environ.get('REDIS_URL','redis://localhost:6379/0')
+    broker=os.environ.get('REDIS_URL', 'redis://localhost:6379/0'),
+    backend=os.environ.get('REDIS_URL', 'redis://localhost:6379/0'),
 )
+
+celery_app.conf.broker_use_ssl = {
+    'ssl_cert_reqs': 'CERT_NONE'
+}
+celery_app.conf.redis_backend_use_ssl = {
+    'ssl_cert_reqs': 'CERT_NONE'
+}
 
 celery_app.conf.beat_schedule = {
     'check-drift-every-two-minutes': {
